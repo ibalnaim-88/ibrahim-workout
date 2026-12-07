@@ -226,11 +226,14 @@
         </div>
       </div>
 
-      <!-- 7-Day Horizontal Strip -->
+      <!-- 7-Day Horizontal Strip with Dates -->
       <div>
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-bold">أيام الأسبوع (كارديو يومي مفعّل)</h3>
-          <span class="text-xs muted-text">اختر يوماً للمعاينة</span>
+        <div class="flex items-center justify-between mb-2 gap-2">
+          <h3 class="text-sm font-bold">أيام الأسبوع بالتاريخ (الأسبوع <span id="homeStripWeekNum">1</span>)</h3>
+          <button id="homeOpenCalBtn" type="button" class="text-xs font-bold accent-text hover:underline inline-flex items-center gap-1">
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            <span>فتح التقويم الكامل</span>
+          </button>
         </div>
         <div id="homeWeekStrip" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
       </div>
@@ -410,6 +413,44 @@
 
     <!-- ==================== TAB 4: SCHEDULE ==================== -->
     <section id="view-schedule" class="tab-view hidden space-y-4">
+      <!-- Interactive Monthly Calendar Card -->
+      <div class="card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-4 h-4 accent-text"></i>
+              <span>التقويم المرجعي للخطة (12 أسبوعاً)</span>
+            </h3>
+            <p class="text-[11px] muted-text mt-0.5">اضغط على أي تاريخ لمعرفة رقم الأسبوع واليوم وتفاصيل التمرين.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="calPrevBtn" type="button" class="btn-outline w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" title="الشهر السابق">‹</button>
+            <span id="calMonthLabel" class="text-xs font-extrabold px-2 min-w-[96px] text-center">ديسمبر 2026</span>
+            <button id="calNextBtn" type="button" class="btn-outline w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold" title="الشهر التالي">›</button>
+          </div>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold muted-text">
+          <div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+
+        <!-- Selected Date Reference Box -->
+        <div id="calSelectedBox" class="card-soft p-3 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"></div>
+
+        <!-- Start Date Picker -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs" style="border-top: 1px solid var(--border);">
+          <div class="flex items-center gap-2">
+            <label for="startDateInput" class="muted-text font-bold">تاريخ بداية الأسبوع 1:</label>
+            <input id="startDateInput" type="date" class="rounded-lg px-2 py-1 text-xs font-bold" />
+          </div>
+          <button id="calTodayBtn" type="button" class="text-xs font-bold accent-text hover:underline">العودة لتاريخ اليوم</button>
+        </div>
+      </div>
+
       <!-- Program Controls Card -->
       <div class="card p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -886,6 +927,11 @@
       theme: 'teal',
       tab: 'home',
       week: 1,
+      startDate: '2026-12-06',
+      calYear: 2026,
+      calMonth: 11, // 0-indexed (11 = December)
+      completedByDate: {},
+      cardioByDate: {},
       split: 5, // 5 or 4 strength days; cardio is ALWAYS 7 days
       selectedDayId: 'sun',
       activeExIndex: 0,
@@ -945,6 +991,74 @@
         }
         return d;
       });
+    }
+
+    // ===================== CALENDAR & DATE HELPERS =====================
+    const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+    function parseIsoDate(iso) {
+      const p = (iso || '2026-12-06').split('-').map(Number);
+      return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+    }
+
+    function toIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatShortDate(d) {
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${day}/${m}`;
+    }
+
+    function getWeek1Sunday() {
+      const base = parseIsoDate(state.startDate || '2026-12-06');
+      return new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay());
+    }
+
+    function getDayDateObj(weekNum, dayIndex) {
+      const sun = getWeek1Sunday();
+      return new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + (weekNum - 1) * 7 + dayIndex);
+    }
+
+    function getDayDateInfo(weekNum, dayId) {
+      const idx = PLAN_DAYS.findIndex(d => d.id === dayId);
+      const safeIdx = idx >= 0 ? idx : 0;
+      const d = getDayDateObj(weekNum, safeIdx);
+      const iso = toIsoDate(d);
+      const todayIso = toIsoDate(new Date());
+      return { dateObj: d, iso, short: formatShortDate(d), isToday: iso === todayIso };
+    }
+
+    function getPlanInfoForIso(isoStr) {
+      const target = parseIsoDate(isoStr);
+      const sun = getWeek1Sunday();
+      const diffDays = Math.round((target - sun) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0 || diffDays >= 12 * 7) return null;
+      const weekNum = Math.floor(diffDays / 7) + 1;
+      const dayIdx = diffDays % 7;
+      const days = getEffectiveDays();
+      return { weekNum, dayIdx, day: days[dayIdx], iso: isoStr };
+    }
+
+    function jumpToDate(isoStr) {
+      const info = getPlanInfoForIso(isoStr);
+      if (!info) {
+        toast('هذا التاريخ خارج نطاق الـ 12 أسبوعاً — يمكنك تعديل تاريخ البداية.');
+        return;
+      }
+      state.week = info.weekNum;
+      state.selectedDayId = info.day.id;
+      state.activeExIndex = 0;
+      const d = parseIsoDate(isoStr);
+      state.calYear = d.getFullYear();
+      state.calMonth = d.getMonth();
+      saveState();
+      renderAll();
+      toast(`${isoStr}: الأسبوع ${info.weekNum} — ${info.day.name}`);
     }
 
     function getDayItemsWithCardio(dayObj) {
@@ -1070,7 +1184,10 @@
 
       document.getElementById('heroWeekNum').textContent = state.week;
       document.getElementById('heroSplitBadge').textContent = `نظام ${stats.strengthTarget} أيام قوة + 7 أيام كارديو`;
-      document.getElementById('heroDayTitle').textContent = `${day.name} — ${day.title}`;
+      const heroDate = getDayDateInfo(state.week, day.id);
+      document.getElementById('heroDayTitle').textContent = `${day.name} (${heroDate.short}) — ${day.title}`;
+      const sw = document.getElementById('homeStripWeekNum');
+      if (sw) sw.textContent = state.week;
       document.getElementById('heroDayMeta').textContent = `${day.exercises.length} تمارين + ${day.cardioMin} دقيقة كارديو يومي`;
       document.getElementById('homeTopGoal').textContent = `إنجاز جلسة ${day.name} + ${day.cardioMin} دقيقة كارديو`;
 
@@ -1079,16 +1196,18 @@
         ? `✓ تم تسجيل كارديو ${day.name} (${day.cardioMin} د)`
         : `تسجيل كارديو ${day.name} (${day.cardioMin} د)`;
 
-      // 7-day strip
+      // 7-day strip with exact dates underneath
       document.getElementById('homeWeekStrip').innerHTML = days.map(d => {
         const isSel = d.id === state.selectedDayId;
-        const doneS = !!state.completedStrengthDays[d.id];
-        const doneC = !!state.cardioLoggedDays[d.id];
+        const dInfo = getDayDateInfo(state.week, d.id);
+        const doneS = !!state.completedStrengthDays[d.id] || !!(state.completedByDate && state.completedByDate[dInfo.iso]);
+        const doneC = !!state.cardioLoggedDays[d.id] || !!(state.cardioByDate && state.cardioByDate[dInfo.iso]);
         return `
-          <button type="button" data-pick-day="${d.id}" class="day-chip card-soft py-2.5 px-1 text-center transition ${isSel ? 'active' : ''}">
+          <button type="button" data-pick-day="${d.id}" class="day-chip card-soft py-2 px-1 text-center transition ${isSel ? 'active' : ''}">
             <div class="text-[11px] font-bold">${d.short}</div>
-            <div class="text-[10px] mt-1 ${doneS ? 'accent-text font-extrabold' : 'muted-text'}">${doneS ? '✓' : (d.type === 'strength' ? '•' : '—')}</div>
-            <div class="text-[9px] mt-0.5 ${doneC ? 'accent-text font-bold' : 'muted-text'}">${d.cardioMin}د</div>
+            <div class="ltr text-[10px] font-extrabold mt-0.5 ${dInfo.isToday ? 'accent-text' : 'muted-text'}">${dInfo.short}</div>
+            <div class="text-[10px] mt-0.5 ${doneS ? 'accent-text font-extrabold' : 'muted-text'}">${doneS ? '✓' : (d.type === 'strength' ? '•' : '—')}</div>
+            <div class="text-[9px] ${doneC ? 'accent-text font-bold' : 'muted-text'}">${d.cardioMin}د</div>
           </button>
         `;
       }).join('');
@@ -1130,7 +1249,8 @@
 
       const ex = items[state.activeExIndex];
       document.getElementById('playerStepBadge').textContent = `${state.activeExIndex + 1} من ${items.length}`;
-      document.getElementById('playerDayLabel').textContent = `${day.name} — ${day.title}`;
+      const pDate = getDayDateInfo(state.week, day.id);
+      document.getElementById('playerDayLabel').textContent = `${day.name} (${pDate.iso}) — ${day.title}`;
       document.getElementById('playerWeekLabel').textContent = state.week;
 
       // Build set rows
@@ -1279,17 +1399,70 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
+    function renderCalendar() {
+      const grid = document.getElementById('calendarGrid');
+      const label = document.getElementById('calMonthLabel');
+      const selBox = document.getElementById('calSelectedBox');
+      if (!grid || !label || !selBox) return;
+
+      const y = typeof state.calYear === 'number' ? state.calYear : 2026;
+      const m = typeof state.calMonth === 'number' ? state.calMonth : 11;
+      label.textContent = `${AR_MONTHS[m]} ${y}`;
+
+      const firstDay = new Date(y, m, 1);
+      const startDow = firstDay.getDay(); // 0=Sun
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const todayIso = toIsoDate(new Date());
+      const activeIso = getDayDateInfo(state.week, state.selectedDayId).iso;
+
+      let cells = '';
+      for (let i = 0; i < startDow; i++) {
+        cells += '<div class="h-12 rounded-lg opacity-20"></div>';
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = toIsoDate(new Date(y, m, d));
+        const info = getPlanInfoForIso(iso);
+        const isSel = iso === activeIso;
+        const isToday = iso === todayIso;
+        const done = !!(state.completedByDate && state.completedByDate[iso]) || !!(state.cardioByDate && state.cardioByDate[iso]);
+        cells += `
+          <button type="button" data-cal-iso="${iso}" class="h-12 rounded-lg p-1 flex flex-col items-center justify-between text-center transition border ${isSel ? 'day-chip active' : ''}" style="background-color: ${info ? 'var(--bg-card-2)' : 'transparent'}; border-color: ${isSel ? 'var(--accent)' : (isToday ? 'var(--warn-border)' : 'var(--border)')}; opacity: ${info ? '1' : '0.4'};">
+            <span class="text-[11px] font-extrabold leading-none ${isToday ? 'accent-text' : ''}">${d}</span>
+            ${info ? `<span class="text-[9px] leading-none ${done ? 'accent-text font-extrabold' : 'muted-text'}">${done ? '✓' : `أ${info.weekNum}`}</span>` : '<span class="text-[8px]">—</span>'}
+          </button>
+        `;
+      }
+      grid.innerHTML = cells;
+
+      const activeInfo = getPlanInfoForIso(activeIso);
+      if (activeInfo) {
+        const dDone = !!(state.completedByDate && state.completedByDate[activeIso]);
+        const cDone = !!(state.cardioByDate && state.cardioByDate[activeIso]);
+        selBox.innerHTML = `
+          <div>
+            <div class="font-extrabold">تاريخ <span class="ltr accent-text">${activeIso}</span> • الأسبوع ${activeInfo.weekNum} — ${activeInfo.day.name}</div>
+            <div class="muted-text mt-0.5">${activeInfo.day.title} + ${activeInfo.day.cardioMin} دقيقة كارديو ${dDone ? '• القوة ✓' : ''} ${cDone ? '• الكارديو ✓' : ''}</div>
+          </div>
+          <button type="button" data-cal-open-workout="${activeInfo.day.id}" class="btn-accent px-3 py-1.5 rounded-lg text-xs shrink-0">افتح تمرين هذا اليوم ▶</button>
+        `;
+      }
+    }
+
     function renderSchedule() {
       const sel = document.getElementById('weekSelect');
-      if (sel.options.length === 0) {
-        for (let w = 1; w <= 12; w++) {
-          const opt = document.createElement('option');
-          opt.value = w;
-          opt.textContent = `الأسبوع ${w}${w <= 2 ? ' (تأسيس مخفّف)' : ''}`;
-          sel.appendChild(opt);
-        }
+      sel.innerHTML = '';
+      for (let w = 1; w <= 12; w++) {
+        const opt = document.createElement('option');
+        opt.value = w;
+        const wStart = formatShortDate(getDayDateObj(w, 0));
+        const wEnd = formatShortDate(getDayDateObj(w, 6));
+        opt.textContent = `الأسبوع ${w} (${wStart} – ${wEnd})${w <= 2 ? ' • تأسيس' : ''}`;
+        sel.appendChild(opt);
       }
       sel.value = state.week;
+      const sdInp = document.getElementById('startDateInput');
+      if (sdInp) sdInp.value = state.startDate || '2026-12-06';
+      renderCalendar();
 
       const b5 = document.getElementById('split5Btn');
       const b4 = document.getElementById('split4Btn');
@@ -1305,7 +1478,7 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-extrabold">${d.name} — ${d.title}</h3>
+                  <h3 class="text-sm font-extrabold">${d.name} <span class="ltr text-xs font-bold accent-text">(${getDayDateInfo(state.week, d.id).iso})</span> — ${d.title}</h3>
                   ${doneS ? '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold" style="background-color:var(--accent-dark);color:var(--accent);">مكتمل ✓</span>' : ''}
                 </div>
                 <div class="text-xs muted-text mt-0.5">${d.exercises.length} تمارين • ${d.cardioMin} دقيقة كارديو يومي</div>
@@ -1556,6 +1729,8 @@
           renderWorkoutPlayer();
         } else {
           state.completedStrengthDays[day.id] = true;
+        if (!state.completedByDate) state.completedByDate = {};
+        state.completedByDate[getDayDateInfo(state.week, day.id).iso] = true;
           saveState();
           toast(`ممتاز يا إبراهيم! أنهيت جلسة ${day.name} بالكامل.`);
           switchTab('home');
@@ -1564,6 +1739,8 @@
       document.getElementById('playerDayDoneBtn').addEventListener('click', () => {
         const day = getEffectiveDays().find(d => d.id === state.selectedDayId) || PLAN_DAYS[0];
         state.completedStrengthDays[day.id] = true;
+        if (!state.completedByDate) state.completedByDate = {};
+        state.completedByDate[getDayDateInfo(state.week, day.id).iso] = true;
         if (!state.cardioLoggedDays[day.id]) state.cardioLoggedDays[day.id] = day.cardioMin;
         saveState();
         toast(`تم إنهاء جلسة وكارديو ${day.name}!`);
@@ -1640,6 +1817,47 @@
           renderAll();
           toast('تم تحديث حالة الكارديو اليومي');
         }
+      });
+
+      // Calendar & Date Reference Events
+      document.getElementById('homeOpenCalBtn').addEventListener('click', () => switchTab('schedule'));
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        state.calMonth--;
+        if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+        saveState();
+        renderCalendar();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        state.calMonth++;
+        if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+        saveState();
+        renderCalendar();
+      });
+      document.getElementById('calTodayBtn').addEventListener('click', () => {
+        jumpToDate(toIsoDate(new Date()));
+      });
+      document.getElementById('calendarGrid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cal-iso]');
+        if (!btn) return;
+        jumpToDate(btn.dataset.calIso);
+      });
+      document.getElementById('calSelectedBox').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cal-open-workout]');
+        if (!btn) return;
+        state.selectedDayId = btn.dataset.calOpenWorkout;
+        state.activeExIndex = 0;
+        saveState();
+        switchTab('workout');
+      });
+      document.getElementById('startDateInput').addEventListener('change', e => {
+        if (!e.target.value) return;
+        state.startDate = e.target.value;
+        const d = parseIsoDate(e.target.value);
+        state.calYear = d.getFullYear();
+        state.calMonth = d.getMonth();
+        saveState();
+        renderAll();
+        toast('تم تحديث تقويم الـ 12 أسبوعاً بالكامل!');
       });
 
       // Schedule Events
