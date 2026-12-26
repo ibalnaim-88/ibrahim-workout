@@ -156,6 +156,99 @@
       .card, .card-soft { background: #fff !important; border-color: #cbd5e1 !important; color: #000 !important; }
       .tab-view { display: block !important; margin-bottom: 24px; }
     }
+  
+    /* ===================== ANIMATED EXERCISE DEMOS (GIF-STYLE) ===================== */
+    .ex-anim-stage {
+      position: relative;
+      width: 100%;
+      height: 12rem;
+      background: radial-gradient(circle at 50% 35%, rgba(20, 184, 166, 0.14), rgba(10, 18, 30, 0.96) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .ex-anim-stage svg {
+      width: 100%;
+      height: 100%;
+      max-width: 340px;
+    }
+    .ex-anim-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .ex-anim-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      animation: gifDotPulse 1.2s ease-in-out infinite;
+    }
+    .ex-tempo-bar {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      right: 8px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 8px;
+      padding: 2px 8px;
+      pointer-events: none;
+    }
+    .ex-anim-stage.is-slow * {
+      animation-duration: 5.2s !important;
+    }
+    .muscle-glow {
+      animation: musclePulse 2.6s ease-in-out infinite;
+    }
+    @keyframes gifDotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+    @keyframes musclePulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+    @keyframes animPushH { 0%, 100% { transform: translateX(0px); } 45%, 55% { transform: translateX(30px); } }
+    @keyframes animPushInc { 0%, 100% { transform: translate(0px, 0px); } 45%, 55% { transform: translate(24px, -22px); } }
+    @keyframes animPullH { 0%, 100% { transform: translateX(26px); } 45%, 55% { transform: translateX(0px); } }
+    @keyframes animPullV { 0%, 100% { transform: translateY(0px); } 45%, 55% { transform: translateY(34px); } }
+    @keyframes animPushUp { 0%, 100% { transform: translateY(0px); } 45%, 55% { transform: translateY(-28px); } }
+    @keyframes animFlyL { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-48deg); } }
+    @keyframes animFlyR { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(48deg); } }
+    @keyframes animPlankBreath { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+    @keyframes animLegPress { 0%, 100% { transform: translate(0px, 0px); } 45%, 55% { transform: translate(28px, -18px); } }
+    @keyframes animLyingCurl { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-72deg); } }
+    @keyframes animLegExt { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-68deg); } }
+    @keyframes animSeatedCurl { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(62deg); } }
+    @keyframes animLatRaiseL { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(68deg); } }
+    @keyframes animLatRaiseR { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-68deg); } }
+    @keyframes animCalf { 0%, 100% { transform: translateY(0px); } 45%, 55% { transform: translateY(-16px); } }
+    @keyframes animCrunch { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(28deg); } }
+    @keyframes animDeclineCrunch { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-28deg); } }
+    @keyframes animTorsoRot { 0%, 100% { transform: translateX(-14px) scaleX(0.95); } 50% { transform: translateX(14px) scaleX(0.95); } }
+    @keyframes animBackExt { 0%, 100% { transform: rotate(22deg); } 45%, 55% { transform: rotate(-6deg); } }
+    @keyframes animBicepCurl { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-76deg); } }
+    @keyframes animTriPush { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(68deg); } }
+    @keyframes animHackSquat { 0%, 100% { transform: translate(0px, 0px); } 45%, 55% { transform: translate(-20px, 24px); } }
+    @keyframes animHipAbdL { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(26deg); } }
+    @keyframes animHipAbdR { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-26deg); } }
+    @keyframes animWalkLeg1 { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+    @keyframes animWalkLeg2 { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
+    @keyframes animBelt { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 24; } }
+    @keyframes animStretch { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(16deg); } }
+    @keyframes animWeightStack { 0%, 100% { transform: translateY(0px); } 45%, 55% { transform: translateY(-14px); } }
+
   </style>
 </head>
 <body class="min-h-screen">
@@ -1215,6 +1308,502 @@
       sa1: 'core'
     };
 
+    
+    const EX_ANIM_MAP = {
+      s1: 'chest', s2: 'latrow', s3: 'inclinepress', s4: 'latpulldown', s5: 'pecdeck', s6: 'plank',
+      m1: 'legpress', m2: 'lyinglegcurl', m3: 'legext', m4: 'shoulder', m5: 'latraisemachine', m6: 'calf',
+      t1: 'abcrunchmachine', t2: 'torsorotation', t3: 'backextension',
+      w1: 'chest', w2: 'chestsupportedrow', w3: 'facepull', w4: 'bicepcurlmachine', w5: 'tricepspushdown',
+      th1: 'hacksquat', th2: 'singlelegpress', th3: 'legcurl', th4: 'squatpress', th5: 'crunches',
+      f1: 'inclinepress', f2: 'latpulldown', f3: 'hipabduction', f4: 'abcrunchmachine', f_alt: 'core',
+      sa1: 'core'
+    };
+
+    const EX_TEMPO_MAP = {
+      chest: 'دفع للأمام 1 ث • ثبات • رجوع بطيء 3 ث',
+      inclinepress: 'دفع مائل للأعلى 1 ث • ثبات • نزول 3 ث',
+      latrow: 'سحب نحو السرة 1 ث • ضم اللوحين • رجوع 3 ث',
+      latpulldown: 'سحب لأعلى الصدر 1 ث • ثبات • صعود 3 ث',
+      pecdeck: 'ضم الذراعين للأمام 1 ث • عصر الصدر • فتح 3 ث',
+      plank: 'ثبات خط مستقيم • شدّ البطن والأرداف • تنفس هادئ',
+      legpress: 'دفع بالكعبين 1 ث • بدون قفل الركبة • نزول 3 ث',
+      singlelegpress: 'دفع بساق واحدة 1 ث • تحكم كامل • نزول 3 ث',
+      squatpress: 'قدمين أعلى اللوحة • دفع بالكعبين • نزول 3 ث',
+      lyinglegcurl: 'ثني الساقين للأعلى 1 ث • ثبات • نزول 3 ث',
+      legext: 'مدّ الساقين للأمام 1 ث • ثبات ثانية • نزول 3 ث',
+      shoulder: 'دفع للأعلى 1 ث • بدون قفل المرفق • نزول 3 ث',
+      latraisemachine: 'رفع لمستوى الكتف 1 ث • ثبات • نزول 3 ث',
+      calf: 'صعود على الأمشاط 1 ث • ثبات • نزول بطيء 3 ث',
+      abcrunchmachine: 'ثني البطن للأمام مع الزفير • رجوع 3 ث',
+      torsorotation: 'لف الجذع بتحكم 2 ث • ثبات • عودة بطيئة',
+      backextension: 'دفع الظهر للخلف حتى الاستقامة • رجوع 3 ث',
+      chestsupportedrow: 'صدرك ثابت بالوسادة • سحب للخلف • رجوع 3 ث',
+      facepull: 'سحب الحبل للجبهة مع فتح المرفقين • رجوع 2 ث',
+      bicepcurlmachine: 'ثني الساعدين للأعلى 1 ث • ثبات • نزول 3 ث',
+      tricepspushdown: 'فرد الذراعين للأسفل 1 ث • ثبات • صعود 2 ث',
+      hacksquat: 'نزول بطيء 3 ث • دفع بالكعبين للأعلى 1 ث',
+      legcurl: 'سحب للأسفل تحت المقعد 1 ث • رجوع بطيء 3 ث',
+      crunches: 'نصف نزول بتحكم • صعود بشدّ البطن مع الزفير',
+      hipabduction: 'فتح الفخذين للخارج 1 ث • ثبات • إغلاق 3 ث',
+      cardio: 'مشي سريع بإيقاع ثابت (Zone 2) • تنفس منتظم',
+      core: 'حركة مرونة وإطالة هادئة مع تنفس عميق'
+    };
+
+    let exMediaPref = 'anim'; // 'anim' or 'photo'
+    let exAnimSlow = false;
+
+    function getExerciseAnimationHtml(ex) {
+      const kind = ex.isCardio ? 'cardio' : (EX_ANIM_MAP[ex.id] || 'core');
+      const tempo = EX_TEMPO_MAP[kind] || 'أداء سلس بتحكم كامل';
+      const frame = '#334155';
+      const pad = '#1e293b';
+      const body = '#e2e8f0';
+      const limb = '#94a3b8';
+      const accent = '#2dd4bf';
+      const muscle = '#fb7185';
+
+      let scene = '';
+
+      if (kind === 'chest') {
+        scene = `
+          <!-- Machine Frame & Weight Stack -->
+          <rect x="35" y="25" width="38" height="120" rx="6" fill="none" stroke="${frame}" stroke-width="4"/>
+          <g style="animation: animWeightStack 2.6s ease-in-out infinite;">
+            <rect x="41" y="95" width="26" height="36" rx="3" fill="${accent}" opacity="0.55"/>
+          </g>
+          <!-- Seat & Backrest -->
+          <rect x="92" y="48" width="14" height="58" rx="6" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <rect x="92" y="106" width="46" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <line x1="115" y1="118" x2="115" y2="148" stroke="${frame}" stroke-width="5"/>
+          <!-- Person -->
+          <circle cx="116" cy="44" r="11" fill="${body}"/>
+          <line x1="114" y1="56" x2="114" y2="104" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <!-- Target Muscle (Chest) -->
+          <ellipse cx="122" cy="70" rx="8" ry="10" fill="${muscle}" class="muscle-glow"/>
+          <!-- Legs -->
+          <polyline points="116,104 148,106 148,144" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Animated Pressing Arm + Handle -->
+          <g style="animation: animPushH 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="116" y1="68" x2="152" y2="70" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="152" y1="54" x2="152" y2="82" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M164 70 L182 70 M176 64 L182 70 L176 76" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+          </g>`;
+      } else if (kind === 'inclinepress') {
+        scene = `
+          <rect x="35" y="25" width="36" height="120" rx="6" fill="none" stroke="${frame}" stroke-width="4"/>
+          <g style="animation: animWeightStack 2.6s ease-in-out infinite;">
+            <rect x="41" y="95" width="24" height="36" rx="3" fill="${accent}" opacity="0.55"/>
+          </g>
+          <!-- Reclined Backrest -->
+          <line x1="88" y1="56" x2="112" y2="108" stroke="${pad}" stroke-width="14" stroke-linecap="round"/>
+          <rect x="108" y="106" width="44" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <!-- Person -->
+          <circle cx="102" cy="48" r="11" fill="${body}"/>
+          <line x1="106" y1="60" x2="122" y2="104" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="118" cy="70" rx="8" ry="9" fill="${muscle}" class="muscle-glow"/>
+          <polyline points="122,104 152,108 152,144" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Animated Incline Press -->
+          <g style="animation: animPushInc 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="112" y1="68" x2="146" y2="52" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="142" y1="42" x2="154" y2="62" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M156 44 L172 30 M164 30 L172 30 L172 38" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+          </g>`;
+      } else if (kind === 'latrow') {
+        scene = `
+          <!-- Cable Tower Right -->
+          <rect x="215" y="24" width="34" height="122" rx="6" fill="none" stroke="${frame}" stroke-width="4"/>
+          <g style="animation: animWeightStack 2.6s ease-in-out infinite;">
+            <rect x="220" y="96" width="24" height="34" rx="3" fill="${accent}" opacity="0.55"/>
+          </g>
+          <!-- Bench & Footplate -->
+          <rect x="65" y="108" width="90" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <line x1="188" y1="90" x2="176" y2="142" stroke="${frame}" stroke-width="6" stroke-linecap="round"/>
+          <!-- Person Seated -->
+          <circle cx="96" cy="46" r="11" fill="${body}"/>
+          <line x1="96" y1="58" x2="98" y2="104" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="90" cy="76" rx="7" ry="12" fill="${muscle}" class="muscle-glow"/>
+          <polyline points="98,104 142,102 180,104" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Cable & Animated Pulling Arm -->
+          <line x1="138" y1="84" x2="215" y2="84" stroke="${accent}" stroke-width="2" stroke-dasharray="4 3"/>
+          <g style="animation: animPullH 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <polyline points="96,70 112,86 144,84" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="146" y1="76" x2="146" y2="92" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+            <path d="M132 62 L114 62 M120 56 L114 62 L120 68" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+          </g>`;
+      } else if (kind === 'latpulldown') {
+        scene = `
+          <!-- Overhead Pulley Frame -->
+          <path d="M55 148 L55 20 L165 20" fill="none" stroke="${frame}" stroke-width="5" stroke-linecap="round"/>
+          <g style="animation: animWeightStack 2.6s ease-in-out infinite;">
+            <rect x="64" y="94" width="24" height="36" rx="3" fill="${accent}" opacity="0.55"/>
+          </g>
+          <rect x="135" y="106" width="44" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <!-- Person -->
+          <circle cx="157" cy="54" r="11" fill="${body}"/>
+          <line x1="157" y1="66" x2="157" y2="104" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="150" cy="80" rx="8" ry="12" fill="${muscle}" class="muscle-glow"/>
+          <polyline points="157,104 128,108 128,144" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Animated Pulldown Bar & Arms -->
+          <g style="animation: animPullV 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="157" y1="20" x2="157" y2="38" stroke="${accent}" stroke-width="2.5"/>
+            <line x1="130" y1="38" x2="184" y2="38" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+            <line x1="146" y1="68" x2="136" y2="40" stroke="${body}" stroke-width="7" stroke-linecap="round"/>
+            <line x1="168" y1="68" x2="178" y2="40" stroke="${body}" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <path d="M204 42 L204 72 M198 66 L204 72 L210 66" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>`;
+      } else if (kind === 'pecdeck') {
+        scene = `
+          <!-- Front View Pec Deck -->
+          <rect x="134" y="34" width="32" height="78" rx="8" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <circle cx="150" cy="46" r="12" fill="${body}"/>
+          <rect x="135" y="60" width="30" height="44" rx="10" fill="${body}"/>
+          <ellipse cx="150" cy="74" rx="13" ry="8" fill="${muscle}" class="muscle-glow"/>
+          <line x1="140" y1="104" x2="134" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <line x1="160" y1="104" x2="166" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <!-- Animated Sweeping Arms -->
+          <g style="transform-origin: 135px 68px; animation: animFlyL 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <polyline points="135,68 94,74 94,56" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="94" y1="48" x2="94" y2="76" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g style="transform-origin: 165px 68px; animation: animFlyR 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <polyline points="165,68 206,74 206,56" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="206" y1="48" x2="206" y2="76" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M104 42 Q125 32 140 42" fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M196 42 Q175 32 160 42" fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="3 3"/>`;
+      } else if (kind === 'plank') {
+        scene = `
+          <!-- Mat -->
+          <rect x="40" y="132" width="220" height="8" rx="4" fill="${pad}" stroke="${frame}" stroke-width="1.5"/>
+          <g style="animation: animPlankBreath 2.4s ease-in-out infinite;">
+            <!-- Straight Alignment Dashed Line -->
+            <line x1="68" y1="78" x2="232" y2="102" stroke="${accent}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/>
+            <!-- Head, Torso, Legs -->
+            <circle cx="80" cy="82" r="11" fill="${body}"/>
+            <line x1="92" y1="88" x2="174" y2="100" stroke="${body}" stroke-width="12" stroke-linecap="round"/>
+            <ellipse cx="140" cy="98" rx="20" ry="7" fill="${muscle}" class="muscle-glow"/>
+            <line x1="174" y1="100" x2="234" y2="128" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+            <!-- Forearm support -->
+            <polyline points="98,90 96,128 118,128" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>`;
+      } else if (kind === 'legpress' || kind === 'singlelegpress' || kind === 'squatpress') {
+        const isHigh = kind === 'squatpress';
+        const isSingle = kind === 'singlelegpress';
+        scene = `
+          <!-- Angled Sled Rail -->
+          <line x1="120" y1="142" x2="245" y2="44" stroke="${frame}" stroke-width="5" stroke-linecap="round"/>
+          <!-- Backrest & Seat -->
+          <line x1="68" y1="74" x2="112" y2="126" stroke="${pad}" stroke-width="14" stroke-linecap="round"/>
+          <!-- Person -->
+          <circle cx="64" cy="64" r="11" fill="${body}"/>
+          <line x1="74" y1="76" x2="112" y2="118" stroke="${body}" stroke-width="12" stroke-linecap="round"/>
+          <!-- Muscle Highlight -->
+          <ellipse cx="${isHigh ? 120 : 142}" cy="${isHigh ? 114 : 94}" rx="13" ry="8" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Legs & Footplate -->
+          <g style="animation: animLegPress 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <polyline points="112,118 148,${isHigh ? 78 : 88} 190,${isHigh ? 64 : 78}" fill="none" stroke="${body}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            ${isSingle ? `<polyline points="112,122 142,130 144,146" fill="none" stroke="${limb}" stroke-width="8" stroke-linecap="round" opacity="0.5"/>` : ''}
+            <line x1="184" y1="48" x2="206" y2="96" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 54 L226 40 M218 39 L226 40 L225 48" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
+          </g>`;
+      } else if (kind === 'lyinglegcurl') {
+        scene = `
+          <!-- Prone Bench -->
+          <polyline points="56,104 140,94 205,112" fill="none" stroke="${pad}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="80" y1="106" x2="80" y2="146" stroke="${frame}" stroke-width="5"/>
+          <line x1="185" y1="112" x2="185" y2="146" stroke="${frame}" stroke-width="5"/>
+          <!-- Person Lying Prone -->
+          <circle cx="70" cy="86" r="10" fill="${body}"/>
+          <line x1="82" y1="90" x2="146" y2="86" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <line x1="146" y1="86" x2="196" y2="98" stroke="${body}" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="172" cy="88" rx="14" ry="6" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Lower Leg Curling Up -->
+          <g style="transform-origin: 196px 98px; animation: animLyingCurl 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="196" y1="98" x2="246" y2="108" stroke="${body}" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="242" cy="100" r="7" fill="${accent}"/>
+          </g>
+          <path d="M236 86 Q230 60 206 54" fill="none" stroke="${accent}" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+      } else if (kind === 'legext') {
+        scene = `
+          <!-- Machine Seat -->
+          <rect x="86" y="48" width="14" height="58" rx="6" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <rect x="86" y="106" width="54" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <line x1="112" y1="118" x2="112" y2="148" stroke="${frame}" stroke-width="5"/>
+          <!-- Person Seated -->
+          <circle cx="110" cy="44" r="11" fill="${body}"/>
+          <line x1="108" y1="56" x2="108" y2="102" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <line x1="108" y1="102" x2="152" y2="102" stroke="${body}" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="132" cy="96" rx="14" ry="6" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Lower Leg Extending Forward -->
+          <g style="transform-origin: 152px 102px; animation: animLegExt 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="152" y1="102" x2="154" y2="146" stroke="${body}" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="160" cy="138" r="7" fill="${accent}"/>
+          </g>
+          <path d="M174 134 Q198 124 202 100" fill="none" stroke="${accent}" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+      } else if (kind === 'legcurl') {
+        scene = `
+          <!-- Seated Leg Curl -->
+          <rect x="86" y="48" width="14" height="58" rx="6" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <rect x="86" y="106" width="54" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <circle cx="110" cy="44" r="11" fill="${body}"/>
+          <line x1="108" y1="56" x2="108" y2="102" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <line x1="108" y1="102" x2="152" y2="102" stroke="${body}" stroke-width="10" stroke-linecap="round"/>
+          <!-- Thigh Lock Pad -->
+          <circle cx="136" cy="92" r="6" fill="${frame}" stroke="${accent}" stroke-width="1.5"/>
+          <ellipse cx="132" cy="108" rx="14" ry="6" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Lower Leg Pulling Back Under Seat -->
+          <g style="transform-origin: 152px 102px; animation: animSeatedCurl 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="152" y1="102" x2="196" y2="112" stroke="${body}" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="192" cy="118" r="7" fill="${accent}"/>
+          </g>
+          <path d="M192 130 Q176 146 146 144" fill="none" stroke="${accent}" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+      } else if (kind === 'shoulder') {
+        scene = `
+          <rect x="134" y="42" width="32" height="68" rx="8" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <circle cx="150" cy="44" r="11" fill="${body}"/>
+          <rect x="136" y="58" width="28" height="46" rx="10" fill="${body}"/>
+          <circle cx="134" cy="64" r="7" fill="${muscle}" class="muscle-glow"/>
+          <circle cx="166" cy="64" r="7" fill="${muscle}" class="muscle-glow"/>
+          <line x1="142" y1="104" x2="138" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <line x1="158" y1="104" x2="162" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <!-- Animated Overhead Press -->
+          <g style="animation: animPushUp 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <polyline points="135,64 108,68 108,46" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="165,64 192,68 192,46" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="96" y1="46" x2="120" y2="46" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+            <line x1="180" y1="46" x2="204" y2="46" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M218 56 L218 28 M212 34 L218 28 L224 34" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>`;
+      } else if (kind === 'latraisemachine') {
+        scene = `
+          <rect x="134" y="42" width="32" height="68" rx="8" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <circle cx="150" cy="44" r="11" fill="${body}"/>
+          <rect x="136" y="58" width="28" height="46" rx="10" fill="${body}"/>
+          <circle cx="132" cy="64" r="7" fill="${muscle}" class="muscle-glow"/>
+          <circle cx="168" cy="64" r="7" fill="${muscle}" class="muscle-glow"/>
+          <line x1="142" y1="104" x2="138" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <line x1="158" y1="104" x2="162" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <!-- Animated Side Raises -->
+          <g style="transform-origin: 135px 64px; animation: animLatRaiseL 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="135" y1="64" x2="122" y2="104" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <rect x="114" y="90" width="14" height="10" rx="4" fill="${accent}"/>
+          </g>
+          <g style="transform-origin: 165px 64px; animation: animLatRaiseR 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="165" y1="64" x2="178" y2="104" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <rect x="172" y="90" width="14" height="10" rx="4" fill="${accent}"/>
+          </g>`;
+      } else if (kind === 'calf') {
+        scene = `
+          <!-- Step Block -->
+          <rect x="122" y="136" width="56" height="14" rx="4" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <!-- Animated Standing Body Rising on Toes -->
+          <g style="animation: animCalf 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <circle cx="150" cy="36" r="10" fill="${body}"/>
+            <line x1="150" y1="48" x2="150" y2="92" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+            <line x1="150" y1="92" x2="150" y2="134" stroke="${body}" stroke-width="9" stroke-linecap="round"/>
+            <ellipse cx="144" cy="116" rx="6" ry="12" fill="${muscle}" class="muscle-glow"/>
+            <line x1="150" y1="134" x2="164" y2="136" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <path d="M188 124 L188 98 M182 104 L188 98 L194 104" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>`;
+      } else if (kind === 'abcrunchmachine') {
+        scene = `
+          <rect x="92" y="48" width="14" height="58" rx="6" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <rect x="92" y="106" width="46" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <polyline points="114,104 148,106 148,144" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Animated Torso Crunch -->
+          <g style="transform-origin: 114px 104px; animation: animCrunch 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="114" y1="104" x2="114" y2="56" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="116" cy="44" r="11" fill="${body}"/>
+            <ellipse cx="122" cy="84" rx="7" ry="13" fill="${muscle}" class="muscle-glow"/>
+            <polyline points="116,64 134,54 130,38" fill="none" stroke="${body}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="130" cy="36" r="5" fill="${accent}"/>
+          </g>
+          <path d="M150 48 Q170 64 166 86" fill="none" stroke="${accent}" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+      } else if (kind === 'torsorotation') {
+        scene = `
+          <!-- Seated Torso Rotation -->
+          <rect x="130" y="98" width="40" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <circle cx="150" cy="40" r="11" fill="${body}"/>
+          <rect x="136" y="54" width="28" height="44" rx="10" fill="${body}"/>
+          <!-- Fixed Upper Handles -->
+          <line x1="120" y1="68" x2="180" y2="68" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="138" cy="84" rx="6" ry="11" fill="${muscle}" class="muscle-glow"/>
+          <ellipse cx="162" cy="84" rx="6" ry="11" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Rotating Lower Torso / Knees -->
+          <g style="transform-origin: 150px 98px; animation: animTorsoRot 2.8s ease-in-out infinite;">
+            <line x1="142" y1="98" x2="136" y2="142" stroke="${body}" stroke-width="10" stroke-linecap="round"/>
+            <line x1="158" y1="98" x2="164" y2="142" stroke="${body}" stroke-width="10" stroke-linecap="round"/>
+            <rect x="128" y="114" width="44" height="8" rx="4" fill="${accent}" opacity="0.7"/>
+          </g>
+          <path d="M112 132 L188 132 M118 126 L112 132 L118 138 M182 126 L188 132 L182 138" fill="none" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>`;
+      } else if (kind === 'backextension') {
+        scene = `
+          <rect x="106" y="106" width="48" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <polyline points="122,104 162,108 184,142" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Animated Back Extension -->
+          <g style="transform-origin: 122px 104px; animation: animBackExt 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="122" y1="104" x2="122" y2="54" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="122" cy="42" r="11" fill="${body}"/>
+            <ellipse cx="114" cy="88" rx="6" ry="13" fill="${muscle}" class="muscle-glow"/>
+            <circle cx="108" cy="62" r="7" fill="${accent}"/>
+          </g>
+          <path d="M98 46 Q84 56 84 74" fill="none" stroke="${accent}" stroke-width="2.2" stroke-dasharray="4 3"/>`;
+      } else if (kind === 'chestsupportedrow') {
+        scene = `
+          <!-- Chest Pad -->
+          <line x1="142" y1="54" x2="132" y2="102" stroke="${pad}" stroke-width="14" stroke-linecap="round"/>
+          <rect x="96" y="106" width="40" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <!-- Person Leaning on Pad -->
+          <circle cx="136" cy="44" r="10" fill="${body}"/>
+          <line x1="130" y1="56" x2="116" y2="104" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="116" cy="72" rx="8" ry="12" fill="${muscle}" class="muscle-glow"/>
+          <polyline points="116,104 146,118 140,146" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Animated Row Pull -->
+          <g style="animation: animPullH 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <polyline points="128,66 112,80 156,74" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="158" y1="64" x2="158" y2="84" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M182 74 L200 74 M188 68 L182 74 L188 80" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>`;
+      } else if (kind === 'facepull') {
+        scene = `
+          <!-- Cable Column Right -->
+          <rect x="220" y="20" width="24" height="130" rx="5" fill="none" stroke="${frame}" stroke-width="4"/>
+          <!-- Standing Person -->
+          <circle cx="110" cy="40" r="10" fill="${body}"/>
+          <line x1="110" y1="52" x2="110" y2="96" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="104" cy="58" rx="8" ry="7" fill="${muscle}" class="muscle-glow"/>
+          <line x1="110" y1="96" x2="98" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <line x1="110" y1="96" x2="124" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <!-- Cable & Animated Pull to Forehead -->
+          <line x1="146" y1="46" x2="220" y2="46" stroke="${accent}" stroke-width="2" stroke-dasharray="4 3"/>
+          <g style="animation: animPullH 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <polyline points="110,58 124,44 146,46" fill="none" stroke="${body}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="148" cy="46" r="5" fill="${accent}"/>
+          </g>`;
+      } else if (kind === 'bicepcurlmachine') {
+        scene = `
+          <!-- Preacher Pad -->
+          <line x1="138" y1="68" x2="164" y2="96" stroke="${pad}" stroke-width="14" stroke-linecap="round"/>
+          <rect x="92" y="106" width="42" height="12" rx="5" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <!-- Seated Person -->
+          <circle cx="118" cy="44" r="11" fill="${body}"/>
+          <line x1="116" y1="56" x2="112" y2="104" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <polyline points="112,104 140,112 136,146" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Upper Arm Resting on Pad -->
+          <line x1="122" y1="64" x2="152" y2="88" stroke="${body}" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="140" cy="72" rx="8" ry="6" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Forearm Curl -->
+          <g style="transform-origin: 152px 88px; animation: animBicepCurl 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="152" y1="88" x2="188" y2="82" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="190" cy="82" r="5.5" fill="${accent}"/>
+          </g>`;
+      } else if (kind === 'tricepspushdown') {
+        scene = `
+          <!-- Cable Column Right -->
+          <rect x="210" y="20" width="24" height="130" rx="5" fill="none" stroke="${frame}" stroke-width="4"/>
+          <!-- Standing Person -->
+          <circle cx="122" cy="38" r="10" fill="${body}"/>
+          <line x1="122" y1="50" x2="122" y2="96" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <line x1="122" y1="96" x2="112" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <line x1="122" y1="96" x2="134" y2="144" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <!-- Locked Upper Arm -->
+          <line x1="124" y1="58" x2="132" y2="84" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="122" cy="72" rx="6" ry="9" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Forearm Extending Down -->
+          <g style="transform-origin: 132px 84px; animation: animTriPush 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="132" y1="84" x2="162" y2="70" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="164" cy="70" r="5" fill="${accent}"/>
+          </g>
+          <line x1="164" y1="22" x2="164" y2="70" stroke="${accent}" stroke-width="2" stroke-dasharray="4 3"/>`;
+      } else if (kind === 'hacksquat') {
+        scene = `
+          <!-- 45-degree Hack Squat Rail & Footplate -->
+          <line x1="70" y1="144" x2="180" y2="28" stroke="${frame}" stroke-width="5" stroke-linecap="round"/>
+          <line x1="184" y1="122" x2="216" y2="148" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>
+          <!-- Animated Sliding Sled & Person -->
+          <g style="animation: animHackSquat 2.8s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="138" y1="42" x2="114" y2="88" stroke="${pad}" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="152" cy="36" r="10" fill="${body}"/>
+            <line x1="144" y1="48" x2="126" y2="90" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+            <ellipse cx="154" cy="100" rx="13" ry="7" fill="${muscle}" class="muscle-glow"/>
+            <polyline points="126,90 166,98 194,132" fill="none" stroke="${body}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>`;
+      } else if (kind === 'crunches') {
+        scene = `
+          <!-- Decline Bench + Dual Rollers -->
+          <line x1="88" y1="124" x2="196" y2="96" stroke="${pad}" stroke-width="14" stroke-linecap="round"/>
+          <line x1="196" y1="74" x2="196" y2="144" stroke="${frame}" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="192" cy="82" r="7" fill="${accent}"/>
+          <circle cx="204" cy="108" r="7" fill="${accent}"/>
+          <!-- Legs Hooked Over Top Pad & Under Bottom Pad -->
+          <polyline points="146,104 188,76 210,112" fill="none" stroke="${limb}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Animated Half-Crunch Torso -->
+          <g style="transform-origin: 146px 104px; animation: animDeclineCrunch 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="146" y1="104" x2="98" y2="86" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="86" cy="80" r="10" fill="${body}"/>
+            <ellipse cx="122" cy="90" rx="14" ry="7" fill="${muscle}" class="muscle-glow"/>
+            <line x1="112" y1="84" x2="128" y2="76" stroke="${body}" stroke-width="7" stroke-linecap="round"/>
+          </g>`;
+      } else if (kind === 'hipabduction') {
+        scene = `
+          <!-- Front View Seated Hip Abduction -->
+          <rect x="134" y="34" width="32" height="66" rx="8" fill="${pad}" stroke="${frame}" stroke-width="2"/>
+          <circle cx="150" cy="40" r="11" fill="${body}"/>
+          <rect x="136" y="54" width="28" height="44" rx="10" fill="${body}"/>
+          <ellipse cx="134" cy="96" rx="8" ry="7" fill="${muscle}" class="muscle-glow"/>
+          <ellipse cx="166" cy="96" rx="8" ry="7" fill="${muscle}" class="muscle-glow"/>
+          <!-- Animated Thighs Pushing Outward Against Outer Pads -->
+          <g style="transform-origin: 140px 98px; animation: animHipAbdL 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="140" y1="98" x2="128" y2="142" stroke="${body}" stroke-width="10" stroke-linecap="round"/>
+            <rect x="116" y="106" width="9" height="18" rx="4" fill="${accent}"/>
+          </g>
+          <g style="transform-origin: 160px 98px; animation: animHipAbdR 2.6s cubic-bezier(0.45,0,0.55,1) infinite;">
+            <line x1="160" y1="98" x2="172" y2="142" stroke="${body}" stroke-width="10" stroke-linecap="round"/>
+            <rect x="175" y="106" width="9" height="18" rx="4" fill="${accent}"/>
+          </g>
+          <path d="M110 116 L94 116 M100 110 L94 116 L100 122" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M190 116 L206 116 M200 110 L206 116 L200 122" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>`;
+      } else if (kind === 'cardio') {
+        scene = `
+          <!-- Inclined Treadmill -->
+          <line x1="64" y1="142" x2="220" y2="120" stroke="${frame}" stroke-width="10" stroke-linecap="round"/>
+          <line x1="70" y1="141" x2="216" y2="121" stroke="${accent}" stroke-width="3" stroke-dasharray="6 6" style="animation: animBelt 1s linear infinite;"/>
+          <polyline points="206,120 218,54 194,48" fill="none" stroke="${frame}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Walking Person -->
+          <circle cx="144" cy="40" r="10" fill="${body}"/>
+          <line x1="144" y1="52" x2="140" y2="92" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <g style="transform-origin: 140px 92px; animation: animWalkLeg1 1.1s ease-in-out infinite;">
+            <line x1="140" y1="92" x2="140" y2="130" stroke="${body}" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <g style="transform-origin: 140px 92px; animation: animWalkLeg2 1.1s ease-in-out infinite;">
+            <line x1="140" y1="92" x2="140" y2="130" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <circle cx="144" cy="68" r="6" fill="${muscle}" class="muscle-glow"/>`;
+      } else {
+        scene = `
+          <!-- Mobility / Stretch -->
+          <rect x="60" y="136" width="180" height="8" rx="4" fill="${pad}"/>
+          <circle cx="150" cy="48" r="10" fill="${body}"/>
+          <line x1="150" y1="60" x2="150" y2="102" stroke="${body}" stroke-width="11" stroke-linecap="round"/>
+          <line x1="150" y1="102" x2="136" y2="136" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <line x1="150" y1="102" x2="164" y2="136" stroke="${limb}" stroke-width="9" stroke-linecap="round"/>
+          <g style="transform-origin: 150px 66px; animation: animStretch 2.8s ease-in-out infinite;">
+            <line x1="150" y1="66" x2="122" y2="34" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="150" y1="66" x2="178" y2="34" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>
+          </g>`;
+      }
+
+      return `
+        <div class="ex-anim-stage ${exAnimSlow ? 'is-slow' : ''}" data-anim-stage="1">
+          <div class="ex-anim-badge"><span class="ex-anim-dot"></span><span>حركة متحركة</span></div>
+          <svg viewBox="0 0 300 165" role="img" aria-label="شرح متحرك لتمرين ${ex.name}">
+            ${scene}
+          </svg>
+          <div class="ex-tempo-bar">${tempo}</div>
+        </div>
+      `;
+    }
+
     function getMachinePhoto(ex) {
       if (ex.isCardio) return MACHINE_PHOTOS.cardio;
       const key = EX_PHOTO_MAP[ex.id] || (ex.diagram === 'core' ? 'core' : 'benchdb');
@@ -1475,12 +2064,24 @@
 
         ${setsHtml}
 
-        <!-- Real Machine Photo + Details -->
+        <!-- Animated Motion Demo + Real Machine Photo Toggle -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div class="card-soft overflow-hidden flex flex-col justify-between">
-            <img src="${getMachinePhoto(ex)}" alt="${ex.name}" class="w-full h-44 sm:h-48 object-cover" />
+            <div class="px-2.5 py-2 flex items-center justify-between gap-1.5 border-b" style="border-color: var(--border);">
+              <div class="flex items-center gap-1">
+                <button type="button" data-media-mode="anim" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${exMediaPref === 'anim' ? 'btn-accent' : 'btn-outline'}">🎬 حركة متحركة</button>
+                <button type="button" data-media-mode="photo" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${exMediaPref === 'photo' ? 'btn-accent' : 'btn-outline'}">📷 صورة الجهاز</button>
+              </div>
+              <button type="button" data-anim-slow="1" class="px-2 py-1 rounded-lg text-[10px] font-bold transition ${exAnimSlow ? 'btn-accent' : 'btn-outline'}" title="تبطيء الحركة">${exAnimSlow ? '0.5× بطيء' : '1× عادي'}</button>
+            </div>
+            <div data-media-panel="anim" class="${exMediaPref === 'anim' ? '' : 'hidden'}">
+              ${getExerciseAnimationHtml(ex)}
+            </div>
+            <div data-media-panel="photo" class="${exMediaPref === 'photo' ? '' : 'hidden'}">
+              <img src="${getMachinePhoto(ex)}" alt="${ex.name}" class="w-full h-48 object-cover" />
+            </div>
             <div class="px-3 py-2 text-[11px] muted-text font-semibold flex items-center justify-between">
-              <span>صورة الجهاز / الأداة</span>
+              <span>${exMediaPref === 'anim' ? 'طريقة التنفيذ المتحركة' : 'صورة الجهاز الحقيقية'}</span>
               <span class="ltr accent-text">${ex.en}</span>
             </div>
           </div>
